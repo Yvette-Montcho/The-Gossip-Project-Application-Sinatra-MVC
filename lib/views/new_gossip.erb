@@ -1,0 +1,65 @@
+<!-- new_gossip.erb — Vue formulaire de création d'un nouveau gossip -->
+<!-- Affichée quand l'utilisateur va sur GET /gossips/new -->
+
+<!-- Titre de la page de création -->
+<h1>Créer un nouveau potin 🔥</h1>
+
+<!-- Phrase d'invitation à remplir le formulaire -->
+<p>Balance ton potin via le formulaire ci-dessous. Personne ne saura que c'est toi... ou presque !</p>
+
+<!--
+  Formulaire HTML :
+  - action='/gossips/new' : envoie les données vers cette URL
+  - method='POST'         : utilise une requête POST (envoi de données, pas juste affichage)
+  Quand l'utilisateur clique sur "Submit", le navigateur envoie une requête POST
+  avec le contenu des champs vers /gossips/new
+-->
+<form action='/gossips/new' method='POST'>
+
+  <!-- Label associé au champ de l'auteur (for= correspond à l'id du champ) -->
+  <label for="gossip_author">Ton nom (ou pseudo) :</label><br>
+
+  <!--
+    Champ texte pour le nom de l'auteur
+    - type='text'           : champ de saisie de texte simple
+    - name='gossip_author'  : clé qui sera accessible via params['gossip_author'] dans le controller
+    - id='gossip_author'    : relie le champ à son label pour l'accessibilité
+    - placeholder           : texte indicatif grisé tant que le champ est vide
+    - required              : validation HTML : le champ ne peut pas être vide
+  -->
+  <input type='text'
+         name='gossip_author'
+         id='gossip_author'
+         placeholder='Ex: Alice, Bob, Anonyme...'
+         required>
+
+  <!-- Label associé au champ du contenu du gossip -->
+  <label for="gossip_content">Ton potin :</label><br>
+
+  <!--
+    Champ texte pour le contenu du gossip
+    - name='gossip_content' : accessible via params['gossip_content'] dans le controller
+    - placeholder           : indice pour l'utilisateur
+    - required              : champ obligatoire
+  -->
+  <input type='text'
+         name='gossip_content'
+         id='gossip_content'
+         placeholder='Balance ton potin ici...'
+         required>
+
+  <!-- Boutons d'action du formulaire -->
+  <div style="margin-top: 10px;">
+
+    <!--
+      Bouton de soumission du formulaire
+      - type='submit' : déclenche l'envoi du formulaire en POST vers /gossips/new
+    -->
+    <input type='submit' value='🔥 Balancer le potin' class="btn">
+
+    <!-- Lien pour annuler et revenir à la page d'accueil sans créer de gossip -->
+    <a href="/" style="margin-left: 15px; color: #999;">Annuler</a>
+
+  </div>
+
+</form>

@@ -1,0 +1,54 @@
+<!-- index.erb — Vue principale : liste tous les gossips enregistrés en base -->
+<!-- Cette vue est affichée quand l'utilisateur visite la racine du site '/' -->
+
+<!-- Titre de la page d'accueil -->
+<h1>The Gossip Project 🗞️</h1>
+
+<!-- Sous-titre accrocheur -->
+<p>Bienvenue sur le meilleur endroit pour partager (et lire) des potins !</p>
+
+<!-- Bouton/lien de call-to-action pour créer un nouveau gossip -->
+<a href="/gossips/new" class="btn">➕ Balancer un nouveau potin</a>
+
+<!-- Séparateur visuel entre le bouton et la liste -->
+<hr style="margin: 25px 0; border: none; border-top: 1px solid #ddd;">
+
+<!-- Titre de la section listant les gossips -->
+<h2>Tous les potins</h2>
+
+<!-- Bloc affiché uniquement si la base est vide (aucun gossip enregistré) -->
+<% if gossips.empty? %>
+  <!-- Message d'invitation quand il n'y a encore aucun potin -->
+  <p style="color: #999; font-style: italic;">
+    Pas encore de potins... Sois le premier à en balancer un !
+  </p>
+
+<!-- Sinon : boucle sur tous les gossips avec leur index (pour construire l'URL /gossips/id) -->
+<% else %>
+  <!-- each_with_index donne à la fois l'objet gossip et sa position (0, 1, 2, ...) -->
+  <!-- On ajoute 1 pour que les ids commencent à 1 comme dans l'URL -->
+  <% gossips.each_with_index do |gossip, index| %>
+
+    <!-- Carte individuelle pour chaque gossip -->
+    <div class="gossip-card">
+
+      <!-- Affiche le numéro et le nom de l'auteur -->
+      <p>
+        <span style="color: #999; font-size: 12px;">Potin #<%= index + 1 %></span><br>
+        <!-- <%= %> affiche la valeur Ruby dans le HTML (équivalent d'un puts) -->
+        <span class="gossip-author">✍️ <%= gossip.author %></span>
+      </p>
+
+      <!-- Aperçu tronqué du contenu du gossip (50 premiers caractères) -->
+      <p><%= gossip.content[0, 80] %><%= '...' if gossip.content.length > 80 %></p>
+
+      <!-- Lien vers la page de détail (show) de ce gossip -->
+      <!-- L'id est index + 1 car les ids commencent à 1 -->
+      <a href="/gossips/<%= index + 1 %>" class="btn" style="font-size: 12px;">
+        Lire la suite →
+      </a>
+
+    </div>
+
+  <% end %> <!-- Fin de la boucle each_with_index -->
+<% end %> <!-- Fin du bloc if/else -->

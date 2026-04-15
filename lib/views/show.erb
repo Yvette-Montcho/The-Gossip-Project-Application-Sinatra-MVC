@@ -1,0 +1,40 @@
+<!-- show.erb — Vue de détail d'un gossip individuel -->
+<!-- Affichée quand l'utilisateur visite GET /gossips/:id -->
+<!-- Les variables disponibles ici : gossip (objet Gossip), id (entier) -->
+
+<!-- Titre de la page avec le numéro du potin -->
+<h1>Potin #<%= id %> 🗞️</h1>
+
+<!-- Carte de détail du gossip -->
+<div class="gossip-card">
+
+  <!-- Affiche le nom de l'auteur du potin -->
+  <p>
+    <strong>Auteur :</strong>
+    <!-- gossip.author appelle le getter @author de l'objet Gossip -->
+    <span class="gossip-author"><%= gossip.author %></span>
+  </p>
+
+  <!-- Ligne de séparation visuelle entre auteur et contenu -->
+  <hr style="border: none; border-top: 1px solid #eee; margin: 10px 0;">
+
+  <!-- Affiche le contenu complet du gossip -->
+  <p>
+    <strong>Le potin :</strong><br>
+    <!-- gossip.content appelle le getter @content de l'objet Gossip -->
+    <em><%= gossip.content %></em>
+  </p>
+
+</div>
+
+<!-- Zone des actions disponibles sur ce gossip -->
+<div style="margin-top: 20px;">
+
+  <!-- Lien vers le formulaire d'édition de ce gossip -->
+  <!-- L'URL inclut l'id dynamique pour cibler le bon gossip -->
+  <a href="/gossips/<%= id %>/edit" class="btn btn-secondary">✏️ Modifier ce potin</a>
+
+  <!-- Lien pour revenir à la liste de tous les gossips -->
+  <a href="/" style="margin-left: 15px; color: #666;">← Retour à l'accueil</a>
+
+</div>

@@ -1,0 +1,57 @@
+<!-- edit.erb — Vue formulaire d'édition d'un gossip existant -->
+<!-- Affichée quand l'utilisateur visite GET /gossips/:id/edit -->
+<!-- Les variables disponibles : gossip (objet Gossip à modifier), id (entier) -->
+
+<!-- Titre de la page d'édition avec le numéro du gossip -->
+<h1>Modifier le potin #<%= id %> ✏️</h1>
+
+<!-- Phrase d'introduction pour expliquer le contexte -->
+<p>Modifie les champs ci-dessous et valide pour mettre à jour le potin.</p>
+
+<!--
+  Formulaire d'édition :
+  - action="/gossips/<%= id %>/edit" : URL dynamique avec l'id du gossip à modifier
+  - method='POST'                    : Sinatra ne supporte pas PUT/PATCH nativement en HTML
+  Les champs sont pré-remplis avec les valeurs actuelles du gossip (value=...)
+-->
+<form action="/gossips/<%= id %>/edit" method='POST'>
+
+  <!-- Label du champ auteur -->
+  <label for="gossip_author">Auteur :</label><br>
+
+  <!--
+    Champ pré-rempli avec la valeur actuelle de l'auteur
+    - value='<%= gossip.author %>' : insère la valeur Ruby dans l'attribut HTML value
+    Ainsi l'utilisateur voit l'ancienne valeur et peut la modifier
+  -->
+  <input type='text'
+         name='gossip_author'
+         id='gossip_author'
+         value='<%= gossip.author %>'
+         required>
+
+  <!-- Label du champ contenu -->
+  <label for="gossip_content">Contenu du potin :</label><br>
+
+  <!--
+    Champ pré-rempli avec le contenu actuel du gossip
+    - value='<%= gossip.content %>' : affiche le texte existant pour faciliter la modification
+  -->
+  <input type='text'
+         name='gossip_content'
+         id='gossip_content'
+         value='<%= gossip.content %>'
+         required>
+
+  <!-- Zone des boutons d'action -->
+  <div style="margin-top: 10px;">
+
+    <!-- Bouton de soumission qui envoie les nouvelles valeurs en POST -->
+    <input type='submit' value='💾 Sauvegarder les modifications' class="btn btn-secondary">
+
+    <!-- Lien d'annulation : retourne à la page show sans modifier quoi que ce soit -->
+    <a href="/gossips/<%= id %>" style="margin-left: 15px; color: #999;">Annuler</a>
+
+  </div>
+
+</form>

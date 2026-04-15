@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<!-- layout.erb — Template HTML partagé par toutes les vues (DRY : Don't Repeat Yourself) -->
+<!-- Sinatra charge automatiquement ce fichier et y insère chaque vue via yield -->
+<html lang="fr">
+
+<head>
+  <!-- Encodage UTF-8 pour supporter les accents et caractères spéciaux -->
+  <meta charset="UTF-8">
+
+  <!-- Responsive design : adapte l'affichage à la largeur de l'écran (mobile/desktop) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Titre de l'onglet du navigateur — défini ici une fois pour toutes les pages -->
+  <title>The Gossip Project 🗞️</title>
+
+  <!-- Styles CSS inline : évite un fichier CSS séparé pour ce projet minimaliste -->
+  <style>
+    /* Police sans-serif propre et moderne pour tout le site */
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      max-width: 800px;      /* Limite la largeur pour une meilleure lisibilité */
+      margin: 0 auto;        /* Centre le contenu horizontalement */
+      padding: 20px;         /* Espacement intérieur autour du contenu */
+      background-color: #f5f5f5; /* Fond gris clair discret */
+      color: #333;           /* Couleur de texte sombre mais pas noir pur */
+    }
+
+    /* Barre de navigation en haut de chaque page */
+    nav {
+      background-color: #2c3e50;  /* Fond bleu foncé professionnel */
+      padding: 15px 20px;
+      border-radius: 8px;
+      margin-bottom: 30px;
+    }
+
+    /* Liens de navigation blancs, sans soulignement par défaut */
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-right: 20px;
+      font-weight: bold;
+    }
+
+    /* Effet au survol des liens de navigation */
+    nav a:hover { text-decoration: underline; }
+
+    /* Titre principal de chaque page */
+    h1 { color: #2c3e50; }
+
+    /* Style de chaque carte de gossip dans la liste */
+    .gossip-card {
+      background: white;
+      border-left: 4px solid #e74c3c; /* Bordure rouge caractéristique */
+      padding: 15px;
+      margin-bottom: 15px;
+      border-radius: 4px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1); /* Légère ombre portée */
+    }
+
+    /* Nom de l'auteur en gras et en rouge */
+    .gossip-author { font-weight: bold; color: #e74c3c; }
+
+    /* Style commun pour tous les boutons et liens stylisés */
+    .btn {
+      display: inline-block;
+      padding: 8px 16px;
+      background-color: #e74c3c;  /* Rouge Gossip Project */
+      color: white;
+      text-decoration: none;
+      border-radius: 4px;
+      border: none;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    /* Variante verte pour les actions secondaires (ex : éditer) */
+    .btn-secondary { background-color: #27ae60; }
+
+    /* Effet au survol : assombrit légèrement le bouton */
+    .btn:hover { opacity: 0.85; }
+
+    /* Style des champs de formulaire (input et textarea) */
+    input[type="text"], textarea {
+      width: 100%;
+      padding: 8px;
+      margin: 5px 0 15px 0;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      box-sizing: border-box; /* Inclut le padding dans la largeur totale */
+      font-size: 14px;
+    }
+
+    /* Style des labels de formulaire */
+    label { font-weight: bold; }
+  </style>
+</head>
+
+<body>
+
+  <!-- Barre de navigation présente sur toutes les pages -->
+  <nav>
+    <!-- Lien vers la page d'accueil (liste de tous les gossips) -->
+    <a href="/">🏠 Accueil</a>
+
+    <!-- Lien vers le formulaire de création d'un nouveau gossip -->
+    <a href="/gossips/new">➕ Nouveau Potin</a>
+  </nav>
+
+  <!-- yield insère ici le contenu HTML spécifique de chaque vue -->
+  <!-- C'est le mécanisme de template de Sinatra : le layout "enveloppe" la vue -->
+  <%= yield %>
+
+</body>
+</html>
